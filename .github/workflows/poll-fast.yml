@@ -1,0 +1,19 @@
+# Company careers pages + Google Alerts feeds, every 15 minutes (odd minutes avoid GitHub's busy :00).
+name: poll-fast
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: poll-fast
+  cancel-in-progress: false
+
+jobs:
+  fast:
+    uses: ./.github/workflows/run-jobhunt.yml
+    with:
+      command: fast
+      timeout: 20
+    secrets: inherit

@@ -1,0 +1,22 @@
+# Your real profile (grades, contact details) never goes into git. It lives in the PROFILE_YAML secret.
+profile.local.yaml
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Dashboard
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+
+.DS_Store

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "a1b2c3",
+    "text": "GenAI Engineer",
+    "hostedUrl": "https://jobs.lever.co/beta/a1b2c3",
+    "applyUrl": "https://jobs.lever.co/beta/a1b2c3/apply",
+    "createdAt": 1797400000000,
+    "workplaceType": "hybrid",
+    "categories": {"location": "Chennai", "team": "AI", "commitment": "Full-time"},
+    "descriptionPlain": "Ship LLM features with RAG, LangChain and fine-tuning (LoRA). Python and SQL.",
+    "lists": [{"text": "Requirements", "content": "<li>Graduating in 2026 or 2027</li><li>Strong Python</li>"}],
+    "additionalPlain": "Hybrid, 3 days a week in Chennai."
+  }
+]

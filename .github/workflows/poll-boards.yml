@@ -1,0 +1,20 @@
+# LinkedIn, Naukri, Indeed, Glassdoor and Google Jobs, hourly. Searches rotate; each one
+# reaches back to its own last success, so a skipped or late run never leaves a gap.
+name: poll-boards
+
+on:
+  schedule:
+    - cron: "13 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: poll-boards
+  cancel-in-progress: false
+
+jobs:
+  boards:
+    uses: ./.github/workflows/run-jobhunt.yml
+    with:
+      command: boards
+      timeout: 50
+    secrets: inherit

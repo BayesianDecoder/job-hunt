@@ -1,0 +1,686 @@
+# profile.example.yaml: a template. Copy it to profile.local.yaml (kept out of git) and fill it in.
+# What the job matcher looks for. Seeds the `profile` table in Supabase.
+# It contains your grades, so keep it OUT of the public repo: load it into
+# Supabase (or a GitHub Actions secret) instead.
+# No phone, email or address here; those are added only when a resume PDF is rendered.
+#
+# Nothing is ever deleted. Every rule below only labels and ranks jobs:
+# anything "filtered" stays visible in the dashboard's Filtered tab, with the reason.
+
+run:
+  backfill_days: 5                      # first run collects the last 5 days, then incremental from then on
+  keep_all_jobs: true                   # except senior roles, which are dropped and only counted on the Coverage page
+
+candidate:
+  degree: "IDD (B.Tech + M.Tech), Mechanical Engineering, Minor in AI"
+  institute: "IIT (BHU) Varanasi"
+  graduation_year: 2027
+  degree_levels: [bachelors, masters]   # IDD fits B.Tech- and M.Tech-level postings; confirm per company
+  branch: mechanical
+  # Actual grades from your transcript. Only the apply kits read these, to fill
+  # application forms; companies verify them in background checks.
+  actual_grades:
+    cgpa: 0.0                           # fill in from your transcript
+    class_12_percent: 0
+    class_10_percent: 0
+  earliest_joining: "2027-06"           # EDIT: your real availability
+  job_types: [full_time]                # add internship to track internships too
+
+locations:                              # multiplies the final score
+  bengaluru: 1.0
+  chennai: 0.95
+  remote_india: 1.0
+  remote_global_open_to_india: 0.9      # remote roles abroad that hire people based in India
+  pan_india_incl_bengaluru_or_chennai: 0.95
+  india_unspecified: 0.9                # listing just says "India"
+  unknown: 0.8                          # no location given; never sent as a notification
+  other_indian_city: 0.6                # in the feed, never sent as a notification
+  outside_india_onsite: filtered
+  work_modes: {onsite: 1.0, hybrid: 1.0, remote: 1.0}   # all fine; a hybrid role counts as its city
+  aliases:
+    bengaluru: [Bengaluru, Bangalore, Bengaluru Urban]
+    chennai: [Chennai, Madras]
+
+# ---------------------------------------------------------------------------
+# Role groups: every kind of AI role, plus SDE and nearby roles.
+# weight multiplies the final score. Groups under ~0.8 appear in the feed but
+# rarely trigger a notification (a perfect fit x 0.7 is still under 75).
+# A title matching a group is never caught by `filtered.title_has`.
+# ---------------------------------------------------------------------------
+role_buckets:
+  - id: ai_ml_engineering
+    weight: 1.0
+    titles:
+      - AI Engineer
+      - AI/ML Engineer
+      - ML Engineer
+      - Machine Learning Engineer
+      - Applied AI Engineer
+      - Applied ML Engineer
+      - AI Developer
+      - ML Developer
+      - AI Software Engineer
+      - Software Engineer, Machine Learning
+      - Software Engineer, AI
+      - Deep Learning Engineer
+      - AI Application Engineer
+      - Member of Technical Staff
+      - Associate AI Engineer
+      - AI Engineer Trainee
+
+  - id: genai_llm_agents
+    weight: 1.0
+    titles:
+      - GenAI Engineer
+      - Generative AI Engineer
+      - LLM Engineer
+      - LLM Application Engineer
+      - Agentic AI Engineer
+      - AI Agent Developer
+      - AI Agents Engineer
+      - Conversational AI Engineer
+      - Chatbot Developer
+      - RAG Engineer
+      - Prompt Engineer
+      - AI Automation Engineer
+      - LLMOps Engineer
+
+  - id: fde_solutions
+    weight: 0.95
+    titles:
+      - Forward Deployed Engineer
+      - Forward Deployed Software Engineer
+      - AI Deployment Engineer
+      - AI Solutions Engineer
+      - Applied AI Solutions Engineer
+      - Solutions Engineer
+      - Customer Engineer
+      - AI Implementation Engineer
+      - AI Integration Engineer
+      - Technical Solutions Engineer
+      - AI Consultant
+      - Deployment Engineer
+
+  - id: industrial_physical_ai           # Mech + AI is a real edge for these roles
+    weight: 0.95
+    titles:
+      - Industrial AI Engineer
+      - Manufacturing AI Engineer
+      - Manufacturing GenAI Engineer
+      - Predictive Maintenance Engineer
+      - Digital Twin Engineer
+      - Robotics Engineer
+      - Robotics Software Engineer
+      - Autonomous Systems Engineer
+      - Autonomy Engineer
+      - ADAS Engineer
+      - Perception Engineer
+      - Simulation Engineer
+      - Scientific Machine Learning Engineer
+      - Physics-Informed ML Engineer
+      - Edge AI Engineer
+      - Embedded ML Engineer
+      - CAE Machine Learning Engineer
+
+  - id: data_science
+    weight: 0.95
+    titles:
+      - Data Scientist
+      - Associate Data Scientist
+      - Junior Data Scientist
+      - Applied Data Scientist
+      - Decision Scientist
+      - Machine Learning Scientist
+      - Data Science Engineer
+      - Data Science Trainee
+
+  - id: research
+    weight: 0.9
+    titles:
+      - Research Engineer
+      - AI Research Engineer
+      - Research Scientist
+      - Applied Scientist
+      - Associate Applied Scientist
+      - Research Fellow
+      - Pre-Doctoral Researcher
+      - Research Associate
+      - Project Associate
+      - Junior Research Fellow
+      - AI Resident
+
+  - id: mlops_ai_infra
+    weight: 0.9
+    titles:
+      - MLOps Engineer
+      - ML Platform Engineer
+      - ML Infrastructure Engineer
+      - AI Infrastructure Engineer
+      - AI Platform Engineer
+      - ML Systems Engineer
+      - Model Deployment Engineer
+      - Inference Engineer
+      - ML Compiler Engineer
+      - AI Performance Engineer
+
+  - id: domain_ai
+    weight: 0.9
+    titles:
+      - Computer Vision Engineer
+      - NLP Engineer
+      - Speech Engineer
+      - ASR Engineer
+      - Recommendation Systems Engineer
+      - Search Engineer
+      - Ranking Engineer
+      - Relevance Engineer
+      - Forecasting Data Scientist
+      - Time Series Analyst
+      - Knowledge Graph Engineer
+      - Document AI Engineer
+      - OCR Engineer
+      - Geospatial Data Scientist
+      - Remote Sensing Analyst
+      - Medical Imaging AI Engineer
+
+  - id: sde
+    weight: 0.85
+    titles:
+      - Software Engineer
+      - Software Development Engineer
+      - SDE
+      - Software Developer
+      - Backend Engineer
+      - Python Developer
+      - Full Stack Engineer
+      - Platform Engineer
+
+  - id: ai_eval_safety
+    weight: 0.8
+    titles:
+      - AI Evaluation Engineer
+      - LLM Evaluation Engineer
+      - AI Red Teaming
+      - AI Safety Engineer
+      - Responsible AI
+      - Model Validation Analyst
+      - AI Quality Engineer
+
+  - id: data_engineering_analytics
+    weight: 0.75
+    titles:
+      - Data Engineer
+      - ML Data Engineer
+      - Big Data Engineer
+      - Data Platform Engineer
+      - Analytics Engineer
+      - Data Analyst
+      - Business Intelligence Engineer
+      - Analytics Associate
+      - Decision Analyst
+
+  - id: ai_product
+    weight: 0.7
+    titles:
+      - Associate Product Manager
+      - APM
+      - AI Product Analyst
+      - Product Analyst
+      - AI Business Analyst
+      - AI Strategy Analyst
+      - Technical Program Associate
+
+  - id: ai_devrel
+    weight: 0.6
+    titles:
+      - Developer Advocate
+      - Developer Relations Engineer
+      - AI Technical Writer
+      - AI Community Engineer
+
+  - id: qa_testing
+    weight: 0.5
+    notify: false                       # shown under Other roles, never sent as a notification
+    titles:
+      - SDET
+      - Software Development Engineer in Test
+      - QA Engineer
+      - Quality Assurance Engineer
+      - Test Engineer
+      - Automation Test Engineer
+      - Software Tester
+
+  - id: ai_data_ops                     # often contract or gig work; scam checks apply strictly
+    weight: 0.4
+    notify: false
+    titles:
+      - AI Trainer
+      - AI Data Specialist
+      - Data Annotation Specialist
+      - RLHF Specialist
+      - Prompt Evaluator
+      - AI Content Evaluator
+
+ai_detection:                           # catches AI roles hiding behind generic titles
+  title_keywords_whole_word: [AI, ML, Machine Learning, Deep Learning, Data Science, Data Scientist, LLM, GenAI, Generative, NLP, Computer Vision, Neural, Agentic, MLOps, Artificial Intelligence, Robotics, Autonomous]
+  description_min_core_skill_hits: 3    # a generic title with 3+ core skills in its description counts as an AI role
+  unmatched_title_similarity_for_top_matches: 0.55   # embedding rescue for odd titles; tune after week 1
+
+seniority:                              # you're a fresher: senior roles are dropped entirely, not shown anywhere
+  boost_if_title_has: [Graduate, New Grad, Fresher, Entry Level, Junior, Associate, Trainee, SDE 1, SDE-1, SDE I, Engineer I, Level 1, "2027"]
+  allow_titles: [Member of Technical Staff, Associate Product Manager]   # look senior but are usually entry-level
+  drop_if_title_has:                    # matched as whole words
+    - Senior
+    - Sr
+    - Lead
+    - Principal
+    - Staff Engineer
+    - Staff Software
+    - Staff Data
+    - Staff ML
+    - Staff Scientist
+    - Distinguished
+    - Director
+    - Head
+    - VP
+    - Vice President
+    - Chief
+    - Architect
+    - Manager
+    - Expert
+    - SDE 2
+    - SDE-2
+    - SDE II
+    - SDE 3
+    - SDE-3
+    - SDE III
+    - Engineer II
+    - Engineer III
+    - Level 2
+    - Level 3
+    - L3
+    - L4
+    - L5
+  drop_if_min_years_at_least: 2         # "2+ years", "3-5 years", "minimum 2 years" and above
+  downrank_if_min_years: {1: 0.8}       # "1+ year" roles stay, ranked a little lower
+  drop_if_description_has: [lateral hiring, lateral hire, experienced professionals only, experienced hire]
+  drop_phd_only: true                   # "PhD required" is dropped; "PhD preferred" is fine
+
+filtered:                               # hidden from the main feed, never deleted; see the Filtered tab
+  title_has:                            # matched as whole words
+    - Quant
+    - Quantitative
+    - Algorithmic Trading
+    - Technical Support
+    - Customer Support
+    - IT Support
+    - Desktop Support
+    - Sales
+    - Business Development
+    - Marketing
+    - Recruiter
+    - Talent Acquisition
+    - Teacher
+    - Tutor
+    - Corporate Trainer
+    - Soft Skills Trainer
+    - Content Writer
+    - Mechanical Design
+    - CAD
+    - Production Engineer
+    - Maintenance Engineer
+    - Service Engineer
+    - Site Engineer
+  possible_scam_phrases:                # filtered and shown with a warning label
+    - registration fee
+    - training fee
+    - security deposit
+    - refundable deposit
+    - processing fee
+    - pay to apply
+    - whatsapp only
+  companies: []                         # add any company you never want in the main feed
+
+eligibility:                            # the LLM extracts these; code compares them
+  match_as:                             # values the matcher compares against job cutoffs
+    cgpa: 7.5
+    class_10_percent: 90
+    class_12_percent: 90
+  cutoff_rule: eligible_if_cutoff_at_or_below_match_as   # counts as fully eligible, no tag or penalty; above it -> Filtered, with the reason
+  graduation_percent: flag_if_cutoff_above_70            # CGPA-to-% conversion varies by company
+  batch:
+    keep: [2027]
+    filter_if_only: [2023, 2024, 2025, 2026, 2028]
+  branch:
+    penalty_if_only: [CSE, CS, IT, Computer Science, ECE, EEE, Circuit branches]
+    penalty: 0.3                        # heavy penalty, not a filter; some companies relax it
+  immediate_joiner: {penalty: 0.5, flag: true}
+  service_bond: {flag: true}
+  screening_steps:                      # shown on the card so you can prepare; never used to filter
+    extract: [online_assessment, aptitude_test, coding_test, take_home_assignment, hackathon, interview_rounds]
+
+skills:
+  core:                                 # strongest evidence on your resume; weighted most
+    - Python
+    - SQL
+    - PyTorch
+    - scikit-learn
+    - XGBoost
+    - LLMs
+    - RAG
+    - Agentic AI
+    - Multi-agent systems
+    - LangGraph
+    - LangChain
+    - MCP
+    - AWS Bedrock
+    - Knowledge graphs
+    - Neo4j
+    - FAISS
+    - Embeddings
+    - Hybrid retrieval and reranking
+    - Fine-tuning (LoRA, QLoRA, PEFT)
+    - Hugging Face
+    - NLP
+    - MLflow
+    - DVC
+    - Docker
+    - GitHub Actions CI/CD
+    - AWS (EC2, S3, ECR, Athena)
+    - Time-series forecasting
+    - LLM evaluation
+  familiar:
+    - TensorFlow
+    - FastAPI
+    - Flask
+    - Computer Vision
+    - CLIP
+    - OCR
+    - Speech (Whisper)
+    - Reinforcement learning
+    - Spectral feature extraction
+    - Large-scale data pipelines
+    - C++
+    - JavaScript
+    - Node.js
+    - Express
+    - React
+    - MongoDB
+    - Pandas
+    - Tableau
+
+summary_for_matching: |
+  Final-year engineering student graduating in 2027 with a focus on applied AI: LLM apps,
+  RAG, agents, MLOps and time-series forecasting. Replace this with a short summary of
+  your own resume; it is what jobs are compared against.
+
+scoring:
+  formula: "llm_fit * role_weight * location_weight * freshness * eligibility_penalties"
+  freshness:                            # by posting age
+    under_24h: 1.0
+    1_to_3_days: 0.9
+    3_to_7_days: 0.75
+    over_7_days: 0.5
+  notify: {min_score: 75, max_age_hours: 24}
+  top_matches: {min_score: 50}          # everything else still appears under All jobs
+  unscored: show_with_badge             # if the LLM fails or its quota runs out: "AI score pending"
+  llm_rubric: |
+    Rate this job's fit for the candidate from 0 to 100.
+    90-100: entry-level AI/ML, GenAI, FDE or industrial-AI role where LLMs, RAG,
+            agents, ML or MLOps are central, and every stated requirement is met.
+    70-89:  entry-level role in a target group with strong skill overlap and
+            only minor gaps.
+    50-69:  relevant but generic (e.g. a general SDE role), or one notable gap.
+    0-49:   wrong seniority or function, or clearly ineligible.
+    Judge only from the job text and the candidate profile. Give a two-line reason.
+
+alerts:                                 # dashboard only: in-app + phone/laptop notifications
+  notify: everyone_signed_in            # every device where notifications were allowed
+  quiet_hours: null                     # e.g. "23:30-07:00"; held alerts arrive as one summary
+  daily_summary: "21:00"
+  hiring_burst_min_roles: 3             # highlight a company posting 3+ matching roles in 24 h (often a batch drive)
+  admin_only: [source_down, llm_quota_low, parser_drift, coverage_drop]
+
+# ---------------------------------------------------------------------------
+# Discovery
+# ---------------------------------------------------------------------------
+searches:
+  jobspy:
+    sites: [linkedin, naukri, indeed, glassdoor, google]
+    locations: ["Bengaluru, Karnataka, India", "Chennai, Tamil Nadu, India", "India"]   # "India" catches pan-India listings
+    hours_old: 2                        # normal runs; widened automatically after any missed run
+    backfill_hours_old: 120             # first run: the last 5 days
+    results_per_query: 100
+    split_if_capped: true               # a query that hits its maximum is split into narrower ones
+    rotate: true                        # spread across each hour; every query covers back to its own last success
+    # entry-level filtering happens in the rules (seniority section), so no job is lost to a site's mislabelled level
+    backoff_on_refusal: true            # slow down automatically if a site starts refusing requests
+    umbrella_queries:                   # OR-groups where the site supports them; plain terms for Google Jobs
+      ai_ml: '"machine learning" OR "deep learning" OR "AI engineer" OR "ML engineer" OR "applied AI" OR "AI developer"'
+      genai: '"generative AI" OR GenAI OR LLM OR agentic OR RAG OR "prompt engineer" OR "conversational AI"'
+      data_science: '"data scientist" OR "data science" OR "decision scientist" OR "machine learning scientist"'
+      research: '"research engineer" OR "applied scientist" OR "research fellow" OR "pre-doctoral" OR "research associate"'
+      mlops: 'MLOps OR LLMOps OR "ML platform" OR "AI infrastructure" OR "ML infrastructure" OR "inference engineer"'
+      domain_ai: '"computer vision" OR NLP OR "speech recognition" OR recommendation OR "search relevance" OR forecasting OR "knowledge graph"'
+      physical_ai: 'robotics OR autonomous OR ADAS OR perception OR "industrial AI" OR "predictive maintenance" OR "digital twin" OR "edge AI"'
+      fde: '"forward deployed" OR "AI solutions engineer" OR "AI deployment" OR "solutions engineer"'
+      sde: '"software engineer" OR "software developer" OR SDE OR "backend engineer" OR "python developer" OR "full stack"'
+      data_eng_analytics: '"data engineer" OR "data analyst" OR "analytics engineer" OR "business intelligence"'
+      eval_safety: '"AI evaluation" OR "LLM evaluation" OR "red teaming" OR "AI safety" OR "responsible AI" OR "model validation"'
+      ai_product: '"AI product" OR "associate product manager" OR "product analyst"'
+      qa: 'SDET OR "QA engineer" OR "test engineer" OR "automation testing"'
+
+  google_alerts:                        # create each at google.com/alerts with "Deliver to: RSS feed"
+    - 'site:linkedin.com/posts hiring ("AI engineer" OR "ML engineer" OR "machine learning engineer") (Bengaluru OR Bangalore OR Chennai OR remote)'
+    - 'site:linkedin.com/posts hiring ("GenAI" OR "LLM engineer" OR "agentic AI" OR "forward deployed engineer") India'
+    - 'site:linkedin.com/posts hiring ("data scientist" OR "data science") ("freshers" OR "2027") India'
+    - 'site:linkedin.com/posts hiring ("computer vision" OR "robotics" OR "ADAS" OR "industrial AI") (Bengaluru OR Bangalore OR Chennai)'
+    - 'site:linkedin.com/posts hiring ("MLOps" OR "LLMOps" OR "AI infrastructure") India'
+    - 'site:linkedin.com/posts hiring ("2027 batch" OR "2027 graduates" OR "2027 passouts") (AI OR ML OR SDE OR "software engineer")'
+    - 'site:linkedin.com/posts hiring ("software engineer" OR "SDE") ("freshers" OR "fresher") (Bengaluru OR Bangalore OR Chennai OR remote)'
+    - 'site:linkedin.com/posts ("pre-doctoral" OR "research fellow" OR "research associate") ("machine learning" OR AI) India'
+    - 'site:wellfound.com/jobs ("machine learning" OR "AI engineer" OR "LLM" OR "GenAI") (Bengaluru OR Chennai OR remote)'
+    - 'site:wellfound.com/jobs ("data scientist" OR "computer vision" OR "MLOps") India'
+    - 'site:wellfound.com/jobs ("software engineer" OR "backend engineer" OR "full stack") (Bengaluru OR Chennai OR remote)'
+    - '("off campus drive" OR "hiring challenge") "2027 batch" ("AI" OR "data science" OR "software engineer")'
+
+  tavily:                               # backup discovery and the 5-day backfill for posts; about 24 searches a day
+    every_hours: 8
+    include_domains: [wellfound.com]
+    time_range: day
+    backfill_time_range: week
+    queries:
+      - machine learning engineer Bengaluru startup
+      - AI engineer LLM Bengaluru startup
+      - machine learning engineer Chennai startup
+      - data scientist Bengaluru startup
+      - computer vision robotics engineer India startup
+      - software engineer Bengaluru startup
+      - remote AI engineer India startup
+      - forward deployed engineer India
+
+  indian_boards:                        # added one at a time; dropped if a site needs a login
+    every_hours: 3
+    sites: [Internshala, Unstop, Cutshort, Foundit, Hirist, HackerEarth]
+
+drives_and_challenges:                  # own dashboard view, sorted by registration deadline
+  sources:
+    - Unstop hiring challenges
+    - HackerEarth hiring challenges
+    - company hackathons with hiring tracks
+    - off-campus drive pages of IT services companies (see watchlist_seed.it_services_mass_hiring)
+
+# ---------------------------------------------------------------------------
+# Coverage checks: how the system proves it isn't missing jobs
+# ---------------------------------------------------------------------------
+audit:
+  daily_google_jobs_sweep: true         # independent check: anything found here but missing from the database is logged as a miss
+  canary_queries:                       # must return results every run, or the source is flagged broken
+    linkedin: software engineer
+    naukri: python developer
+    indeed: software engineer
+  parser_drift_alert_if_empty_field_rate_above: 0.2
+  capture_recapture: weekly_by_group    # overlap between sources estimates how many jobs nobody caught
+  manual_adds_count_as_misses: true     # any job you add by hand that the system lacked is logged with its cause
+  coverage_targets:                     # shown on the Coverage page
+    careers_pages_max_delay_minutes: 30
+    boards_max_delay_minutes: 120
+    on_time_runs_percent: 99
+
+watchlist_seed:                         # the careers-page finder works out each company's hiring system; it keeps growing on its own
+  big_tech:
+    - Google
+    - Microsoft
+    - Amazon
+    - Apple
+    - NVIDIA
+    - Adobe
+    - Atlassian
+    - Salesforce
+    - Oracle
+    - SAP Labs India
+    - Cisco
+    - Intuit
+    - Uber
+    - LinkedIn
+    - Databricks
+    - Stripe
+    - Rippling
+    - Visa
+    - PayPal
+  retail_finance_gccs:
+    - Walmart Global Tech
+    - Target
+    - Lowe's
+    - Tesco
+    - Goldman Sachs
+    - JPMorgan Chase
+    - Morgan Stanley
+    - American Express
+    - Wells Fargo
+    - Standard Chartered
+    - HSBC
+  industrial_auto_aero:                 # strongest fit for Mech + AI
+    - Bosch
+    - Mercedes-Benz R&D India
+    - Continental
+    - Siemens
+    - Siemens Healthineers
+    - Honeywell
+    - GE Aerospace
+    - GE HealthCare
+    - Airbus
+    - Boeing
+    - Rolls-Royce
+    - Shell
+    - ABB
+    - Schneider Electric
+    - Philips
+    - Caterpillar
+    - John Deere
+    - Volvo Group
+    - Tata Elxsi
+    - KPIT Technologies
+    - Ather Energy
+    - Ola Electric
+  chennai:                              # Chennai-based engineering and product teams (more Chennai firms sit in other groups)
+    - Ford Business Solutions
+    - Renault Nissan Technology and Business Centre
+    - TVS Motor
+    - Ashok Leyland
+    - Royal Enfield
+    - Saint-Gobain Research India
+    - Comcast India Engineering Center
+    - Kissflow
+    - Chargebee
+    - Facilio
+    - Rocketlane
+  semiconductors:
+    - Qualcomm
+    - Intel
+    - AMD
+    - Samsung R&D Institute Bangalore
+    - Texas Instruments
+    - Arm
+    - Analog Devices
+    - Micron
+    - Sony India Software Centre
+  indian_product:
+    - Flipkart
+    - Swiggy
+    - Zomato
+    - Razorpay
+    - CRED
+    - PhonePe
+    - Paytm
+    - Meesho
+    - Zepto
+    - Groww
+    - Zerodha
+    - Myntra
+    - Postman
+    - InMobi
+    - Freshworks
+    - Zoho
+    - ShareChat
+    - Dream11
+    - Urban Company
+    - Nykaa
+    - Udaan
+    - Juspay
+    - BrowserStack
+  ai_startups:
+    - Sarvam AI
+    - Krutrim
+    - Observe.AI
+    - Uniphore
+    - Yellow.ai
+    - Gupshup
+    - Haptik
+    - SigTuple
+    - Niramai
+    - Qure.ai
+    - Wadhwani AI
+    - Mad Street Den
+    - Glean
+    - Composio
+    - CoRover
+  ai_services_analytics:                # hire freshers into data science and AI in volume
+    - Fractal Analytics
+    - Tiger Analytics
+    - Mu Sigma
+    - LatentView Analytics
+    - Sigmoid
+    - Quantiphi
+    - Tredence
+    - ZS Associates
+    - Gramener
+    - Course5 Intelligence
+    - MathCo
+    - Affine
+  consulting_ai:
+    - Accenture
+    - Deloitte
+    - EY GDS
+    - PwC Acceleration Centers
+    - KPMG
+    - McKinsey QuantumBlack
+    - BCG X
+  it_services_mass_hiring:              # big off-campus drives with AI/digital tracks
+    - TCS
+    - Infosys
+    - Wipro
+    - HCLTech
+    - Tech Mahindra
+    - LTIMindtree
+    - Cognizant
+    - Capgemini
+    - IBM
+  research_labs:
+    - Google Research India
+    - Microsoft Research India
+    - IBM Research India
+    - Adobe Research
+    - IISc Bangalore
+    - DRDO CAIR
+    - C-DAC

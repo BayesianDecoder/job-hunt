@@ -1,0 +1,19 @@
+# Tavily discovery, finding careers feeds for new companies, and housekeeping, every 3 hours.
+name: poll-slow
+
+on:
+  schedule:
+    - cron: "29 */3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: poll-slow
+  cancel-in-progress: false
+
+jobs:
+  slow:
+    uses: ./.github/workflows/run-jobhunt.yml
+    with:
+      command: slow
+      timeout: 40
+    secrets: inherit

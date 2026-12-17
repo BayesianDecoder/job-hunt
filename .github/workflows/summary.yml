@@ -1,0 +1,15 @@
+# The daily summary notification at 9 PM India time (15:30 UTC).
+name: summary
+
+on:
+  schedule:
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+
+jobs:
+  summary:
+    uses: ./.github/workflows/run-jobhunt.yml
+    with:
+      command: summary
+      timeout: 10
+    secrets: inherit

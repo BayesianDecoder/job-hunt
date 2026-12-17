@@ -1,0 +1,21 @@
+# Run once after setup (Actions tab -> setup-companies -> Run workflow), and again whenever you
+# add companies to the profile: loads the watchlist, then finds each company's careers feed.
+name: setup-companies
+
+on:
+  workflow_dispatch:
+
+jobs:
+  seed:
+    uses: ./.github/workflows/run-jobhunt.yml
+    with:
+      command: seed
+      timeout: 10
+    secrets: inherit
+  resolve:
+    needs: seed
+    uses: ./.github/workflows/run-jobhunt.yml
+    with:
+      command: resolve
+      timeout: 60
+    secrets: inherit

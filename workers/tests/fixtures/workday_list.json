@@ -1,0 +1,7 @@
+{
+  "total": 2,
+  "jobPostings": [
+    {"title": "Data Scientist - Graduate", "externalPath": "/job/Bangalore/Data-Scientist_R1", "locationsText": "Bangalore, India", "postedOn": "Posted Yesterday", "bulletFields": ["R1"]},
+    {"title": "Software Engineer", "externalPath": "/job/Pune/Software-Engineer_R2", "locationsText": "Pune, India", "postedOn": "Posted 30+ Days Ago", "bulletFields": ["R2"]}
+  ]
+}

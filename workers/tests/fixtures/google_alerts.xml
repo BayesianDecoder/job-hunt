@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:idx="urn:atom-extension:indexing">
+  <id>tag:google.com,2005:reader/user/000/state/com.google/alerts/111</id>
+  <title>Google Alert - hiring AI engineer</title>
+  <updated>2026-12-17T01:00:00Z</updated>
+  <entry>
+    <id>tag:google.com,2013:googlealerts/feed:1</id>
+    <title type="html">Priya S. on LinkedIn: We&amp;#39;re &lt;b&gt;hiring&lt;/b&gt; ML engineers (2027 batch) in Bengaluru</title>
+    <link href="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://www.linkedin.com/posts/priya-s_hiring-ml-activity-1&amp;ct=ga&amp;cd=x&amp;usg=y"/>
+    <published>2026-12-17T00:30:00Z</published>
+    <updated>2026-12-17T00:30:00Z</updated>
+    <content type="html">Freshers from the 2027 batch, send your resume to jobs@example.com. Python, PyTorch, LLMs.</content>
+  </entry>
+  <entry>
+    <id>tag:google.com,2013:googlealerts/feed:2</id>
+    <title type="html">Machine Learning Engineer at Epsilon AI • Bengaluru | Wellfound</title>
+    <link href="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://wellfound.com/jobs/12345-machine-learning-engineer&amp;ct=ga"/>
+    <published>2026-12-16T20:00:00Z</published>
+    <content type="html">Seed-stage startup building RAG products. 0-1 years.</content>
+  </entry>
+  <entry>
+    <id>tag:google.com,2013:googlealerts/feed:3</id>
+    <title type="html">Zeta hiring AI Engineer in Chennai, Tamil Nadu, India | LinkedIn</title>
+    <link href="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://www.linkedin.com/jobs/view/999&amp;ct=ga"/>
+    <published>2026-12-16T22:00:00Z</published>
+    <content type="html">Posted 3 hours ago. Entry level.</content>
+  </entry>
+</feed>
